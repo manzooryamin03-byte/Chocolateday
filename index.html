@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocolate Day | Premium</title>
+    <style>
+        :root {
+            --bg-pink: #f8c2d1;
+            --choco-dark: #3d1d13;
+            --silk-purple: #4b1b61;
+            --glass: rgba(255, 255, 255, 0.25);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container to simulate a mobile screen ratio */
+        .app-container {
+            width: 100%;
+            max-width: 414px;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-pink);
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        /* Shared Screen Styles */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        /* --- SCREEN 1: THE POV START --- */
+        #screen1 {
+            z-index: 2;
+            background: linear-gradient(180deg, #fbc2eb 0%, #a6c1ee 100%);
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 25px;
+            padding: 40px 20px;
+            width: 85%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            animation: fadeInScale 1s ease-out;
+        }
+
+        .btn-special {
+            margin-top: 25px;
+            background: var(--choco-dark);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-special:active { transform: scale(0.95); }
+
+        /* --- SCREEN 2: THE REVEAL (Silk Page) --- */
+        #screen2 {
+            z-index: 1;
+            background: #2b120a; /* Dark Chocolate Base */
+            background: linear-gradient(to bottom, #f8c2d1 0%, #3d1d13 100%);
+            transform: translateY(100%);
+        }
+
+        .choco-image-container {
+            width: 280px;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.6));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .choco-image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .sweet-text {
+            color: white;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-style: italic;
+        }
+
+        .insta-footer {
+            position: absolute;
+            bottom: 30px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Class to trigger transition */
+        .show-reveal #screen1 { transform: translateY(-100%); }
+        .show-reveal #screen2 { transform: translateY(0); }
+
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="mainWrapper">
+    
+    <div class="screen" id="screen1">
+        <div class="glass-card">
+            <h1 style="color: #3d1d13; margin-bottom: 10px;">Happy Chocolate Day</h1>
+            <p style="color: #555; font-size: 0.95rem;">
+                "Like chocolate melts in warmth, <br> 
+                My heart melts for you every day 💕"
+            </p>
+            <div style="font-size: 2.5rem; margin-top: 15px;">🍫 🍬 💝</div>
+            <button class="btn-special" onclick="nextScreen()">Special Gift ❤️</button>
+        </div>
+    </div>
+
+    <div class="screen" id="screen2">
+        <h2 style="color: #fff; margin-bottom: 10px; font-weight: 300; letter-spacing: 2px;">FOR MY SWEETHEART 💕</h2>
+        
+        <div class="choco-image-container">
+            <img src="silk.png" alt="Upload your silk.png here">
+        </div>
+
+        <div class="sweet-text">
+            You are sweeter than Silk, <br>
+            richer than chocolate, <br>
+            and more precious than my heart 💓
+        </div>
+
+        <a href="https://instagram.com/_yaammin_" class="insta-footer">@_yaammin_</a>
+
+        <button onclick="prevScreen()" style="margin-top: 40px; background: none; border: 1px solid rgba(255,255,255,0.3); color: white; border-radius: 20px; padding: 5px 15px; cursor: pointer;">Back</button>
+    </div>
+
+</div>
+
+<script>
+    function nextScreen() {
+        document.getElementById('mainWrapper').classList.add('show-reveal');
+    }
+
+    function prevScreen() {
+        document.getElementById('mainWrapper').classList.remove('show-reveal');
+    }
+</script>
+
+</body>
+</html>
